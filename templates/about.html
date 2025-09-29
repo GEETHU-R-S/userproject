@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #86bbfc, #fcb198);
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(90deg,   #f57b52,#68aaf9);
+      padding: 15px;
+      display: flex;
+      align-items: center;
+    }
+    .navbar h2 {
+      color: white;
+      margin: 0;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links li {
+      margin-left: 20px;
+    }
+    .nav-links a {
+      color: black;
+      text-decoration: none;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 50px 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .hero h1 {
+      font-size: 36px;
+      color: #0e0c18;
+    }
+    .hero p {
+      font-size: 18px;
+      max-width: 700px;
+      margin: 20px auto;
+      line-height: 1.6;
+    }
+
+    /* About Content */
+    .about-container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 50px auto;
+      max-width: 1000px;
+      padding: 20px;
+    }
+    .card {
+      background: rgb(238, 218, 218);
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      flex: 1;
+      text-align: center;
+    }
+    .card h3 {
+      color: #17184e;
+      margin-bottom: 15px;
+    }
+    .card p {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.5;
+    }
+    .btn{
+        padding-left: 20px;
+        font-size: large;
+    }
+    button{
+                background-color: #f57b52;}
+    button a{
+        color: white;
+    }
+      button:hover{
+        background-color: #68aaf9;
+        color: rgb(27, 17, 17);
+    }
+    button:hover a{
+        color: rgb(27, 17, 17);
+    }
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 15px;
+      background: linear-gradient(90deg,   #f57b52,#68aaf9);
+      color: black;
+      margin-top: 40px;
+    }
+    h2{
+        color: #177812;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+  
+    <ul class="nav-links">
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'loginpage' %}">Login</a></li>
+      <li><a href="{% url 'register' %}">Sign Up</a></li>
+      <li><a href="{% url 'about' %}">About</a></li>
+    </ul>
+  </div>
+  <!-- Hero Section -->
+  <div class="hero">
+    
+    <h1>About Page</h1>
+      <div class="">
+        {% for msg in messages %}
+        <h2> <div class="alert alert-danger">
+            {{ msg }} </div></h2>
+     {% endfor %}
+
+    </div>
+    <p>
+      Welcome to our Home! We are passionate about creating simple, elegant,
+      and user-friendly home that make work easier. Our goal is to create
+       content based and html pages that help people update their work.
+    </p>
+  </div>
+   <div class="btn"><button type="button"><a href="{% url 'logoutfn' %}">Logout</a></button></div>
+
+
+  <!-- About Cards -->
+  <div class="about-container">
+    <div class="card">
+      <h3>Your About page1</h3>
+      <p>
+        We are passionate about creating simple, elegant,
+      and user-friendly home that make work easier.      </p>
+    </div>
+    <div class="card">
+      <h3>Your About page2</h3>
+      <p>
+        We are passionate about creating simple, elegant,
+      and user-friendly home that make work easier.  
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer fixed-bottom">
+    <p>&copy; 2025 My Website. All Rights Reserved.</p>
+  </div>
+
+</body>
+</html>
